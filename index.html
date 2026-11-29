@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Андрей Николаев — Сайты-визитки и лендинги под ключ</title>
+    <meta name="description" content="Создание современных сайтов-визиток и лендингов под ключ за 2–3 дня от 4 500 ₽. Без абонентской платы, оплата по результату. Работаю удалённо по всей России.">
+    <meta name="yandex-verification" content="d2e8b3b02ee24ee7" />
+
+    <!-- Open Graph для красивого превью в Telegram и ВК -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Андрей Николаев — Сайты-визитки и лендинги под ключ">
+    <meta property="og:description" content="Создание современных сайтов под ключ за 2–3 дня от 4 500 ₽. Без абонентской платы, оплата только после проверки результата.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80">
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    },
+                    colors: {
+                        accent: {
+                            DEFAULT: '#2563EB',
+                            hover: '#1D4ED8',
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+
+    <!-- Применение сохранённой темы до отрисовки страницы (исключает мерцание) -->
+    <script>
+        (function () {
+            try {
+                const savedTheme = localStorage.getItem('andrey_nikolaev_theme');
+                const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+                    document.documentElement.classList.add('dark');
+                }
+            } catch (e) {
+                // Безопасный отказ при ограничениях localStorage
+            }
+        })();
+    </script>
+
+    <!-- Дополнительные стили для плавного раскрытия FAQ, фоновой сетки и анимаций появления -->
+    <style>
+        .reveal {
+            opacity: 0;
+            transform: translateY(16px);
+            transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Тонкая архитектурная сетка на главном экране */
+        .bg-grid-pattern {
+            background-image:
+                linear-gradient(to right, rgba(113, 113, 122, 0.08) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(113, 113, 122, 0.08) 1px, transparent 1px);
+            background-size: 44px 44px;
+        }
+        .dark .bg-grid-pattern {
+            background-image:
+                linear-gradient(to right, rgba(161, 161, 170, 0.06) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(161, 161, 170, 0.06) 1px, transparent 1px);
+        }
+
+        /* Плавный аккордеон FAQ */
+        .faq-content {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.3s ease;
+        }
+        .faq-item[data-open="true"] .faq-content {
+            grid-template-rows: 1fr;
+        }
+        .faq-inner {
+            overflow: hidden;
+        }
+        .faq-plus {
+            transition: transform 0.25s ease;
+        }
+        .faq-item[data-open="true"] .faq-plus {
+            transform: rotate(45deg);
+        }
+    </style>
+</head>
+
+<body class="bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100 font-sans antialiased selection:bg-blue-600 selection:text-white transition-colors duration-300 overflow-x-hidden">
+
+    <!-- ==================== 1. ШАПКА (HEADER) ==================== -->
+    <header class="fixed top-0 inset-x-0 z-40 bg-zinc-50/85 dark:bg-zinc-950/85 backdrop-blur-md border-b border-zinc-200/80 dark:border-zinc-800/80 transition-colors duration-300">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Логотип / Имя -->
+                <a href="#hero" class="inline-flex items-baseline gap-0.5 font-extrabold text-base sm:text-lg tracking-tight text-zinc-950 dark:text-white group focus:outline-none">
+                    <span>Андрей Николаев</span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-blue-600 dark:bg-blue-500 inline-block ml-0.5 group-hover:scale-125 transition-transform"></span>
+                </a>
+
+                <!-- Навигация (Десктоп) -->
+                <nav class="hidden md:flex items-center gap-1" aria-label="Основная навигация">
+                    <a href="#niches" class="px-3 py-2 rounded-lg text-sm font-medium text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white transition-colors">Для кого</a>
+                    <a href="#portfolio" class="px-3 py-2 rounded-lg text-sm font-medium text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white transition-colors">Портфолио</a>
+                    <a href="#process" class="px-3 py-2 rounded-lg text-sm font-medium text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white transition-colors">Этапы</a>
+                    <a href="#pricing" class="px-3 py-2 rounded-lg text-sm font-medium text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white transition-colors">Тариф</a>
+                    <a href="#faq" class="px-3 py-2 rounded-lg text-sm font-medium text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white transition-colors">Вопросы</a>
+                    <a href="#contacts" class="px-3 py-2 rounded-lg text-sm font-medium text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white transition-colors">Контакты</a>
+                </nav>
+
+                <!-- Переключатель темы, кнопка CTA и бургер -->
+                <div class="flex items-center gap-2">
+                    <button id="theme-toggle" type="button" aria-label="Переключить тему оформления" class="p-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors">
+                        <!-- Солнце (для тёмной темы) -->
+                        <svg class="w-4 h-4 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1.5M12 19.5V21M4.22 4.22l1.06 1.06M18.72 18.72l1.06 1.06M3 12h1.5M19.5 12H21M4.22 19.78l1.06-1.06M18.72 5.28l1.06-1.06M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                        </svg>
+                        <!-- Луна (для светлой темы) -->
+                        <svg class="w-4 h-4 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+                        </svg>
+                    </button>
+
+                    <a href="#contacts" class="hidden sm:inline-flex items-center px-4 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 dark:bg-white dark:hover:bg-zinc-200 text-white dark:text-zinc-950 text-sm font-semibold transition-colors">
+                        Обсудить проект
+                    </a>
+
+                    <button id="mobile-menu-btn" type="button" aria-label="Открыть меню" aria-expanded="false" class="md:hidden p-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-800 dark:text-zinc-200">
+                        <svg id="burger-icon" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                        <svg id="close-menu-icon" class="w-5 h-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Мобильное выпадающее меню -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-zinc-200 dark:border-zinc-800 bg-zinc-50/95 dark:bg-zinc-950/95 backdrop-blur-lg">
+            <nav class="max-w-5xl mx-auto px-4 py-4 flex flex-col gap-1" aria-label="Мобильная навигация">
+                <a href="#niches" class="mobile-nav-link px-4 py-3 rounded-xl text-base font-medium text-zinc-800 dark:text-zinc-200 hover:bg-zinc-200/60 dark:hover:bg-zinc-800/60">Для кого</a>
+                <a href="#portfolio" class="mobile-nav-link px-4 py-3 rounded-xl text-base font-medium text-zinc-800 dark:text-zinc-200 hover:bg-zinc-200/60 dark:hover:bg-zinc-800/60">Портфолио</a>
+                <a href="#process" class="mobile-nav-link px-4 py-3 rounded-xl text-base font-medium text-zinc-800 dark:text-zinc-200 hover:bg-zinc-200/60 dark:hover:bg-zinc-800/60">Этапы</a>
+                <a href="#pricing" class="mobile-nav-link px-4 py-3 rounded-xl text-base font-medium text-zinc-800 dark:text-zinc-200 hover:bg-zinc-200/60 dark:hover:bg-zinc-800/60">Тариф</a>
+                <a href="#faq" class="mobile-nav-link px-4 py-3 rounded-xl text-base font-medium text-zinc-800 dark:text-zinc-200 hover:bg-zinc-200/60 dark:hover:bg-zinc-800/60">Вопросы</a>
+                <a href="#contacts" class="mobile-nav-link px-4 py-3 rounded-xl text-base font-medium text-zinc-800 dark:text-zinc-200 hover:bg-zinc-200/60 dark:hover:bg-zinc-800/60">Контакты</a>
+                <a href="#contacts" class="mobile-nav-link mt-2 px-4 py-3 rounded-xl bg-blue-600 text-white text-center font-semibold">Обсудить проект</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- ==================== 2. ГЛАВНЫЙ ЭКРАН (HERO С ФОТО И СТЕКЛЯННЫМИ БЕЙДЖАМИ) ==================== -->
+        <section id="hero" class="relative pt-28 pb-16 sm:pt-36 sm:pb-24 overflow-hidden">
+            <!-- Фоновая сетка и мягкое свечение -->
+            <div class="absolute inset-0 bg-grid-pattern [mask-image:radial-gradient(ellipse_at_top,black_35%,transparent_80%)] pointer-events-none"></div>
+            <div class="absolute -top-24 right-0 w-96 h-96 bg-blue-500/10 dark:bg-blue-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                    <!-- Левая колонка: оффер, кнопки и бейджи условий -->
+                    <div class="lg:col-span-7">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-xs sm:text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-6 shadow-sm">
+                            <span class="relative flex h-2 w-2">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                            </span>
+                            Работаю удалённо по всей России
+                        </div>
+
+                        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-zinc-950 dark:text-white leading-[1.1] mb-5">
+                            Сайты-визитки и лендинги под ключ за <span class="text-blue-600 dark:text-blue-500">2–3 дня</span>
+                        </h1>
+
+                        <p class="text-base sm:text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed mb-8">
+                            Создаю современные сайты для мастеров и малого бизнеса с идеальной адаптацией под ПК и смартфоны — без ежемесячной платы за конструкторы и с оплатой только после проверки результата.
+                        </p>
+
+                        <!-- Кнопки действий -->
+                        <div class="flex flex-col sm:flex-row gap-3.5 mb-8">
+                            <a href="#contacts" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm sm:text-base shadow-md shadow-blue-600/20 transition-all hover:-translate-y-0.5">
+                                Обсудить проект
+                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                                </svg>
+                            </a>
+                            <a href="#portfolio" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-zinc-400 dark:hover:border-zinc-600 text-zinc-900 dark:text-white font-semibold text-sm sm:text-base shadow-sm transition-all hover:-translate-y-0.5">
+                                Смотреть пример
+                            </a>
+                        </div>
+
+                        <!-- Компактные бейджи условий -->
+                        <div class="flex flex-wrap gap-2.5 text-xs sm:text-sm font-medium text-zinc-700 dark:text-zinc-300">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200/90 dark:border-zinc-800">
+                                <svg class="w-4 h-4 text-blue-600 dark:text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                                Бесплатный хостинг (0 ₽/мес)
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200/90 dark:border-zinc-800">
+                                <svg class="w-4 h-4 text-blue-600 dark:text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                                Адаптация под ПК и смартфоны
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Правая колонка: фото рабочего пространства + 2 плавающие стеклянные карточки -->
+                    <div class="lg:col-span-5">
+                        <div class="relative mx-auto max-w-md lg:max-w-none">
+                            <!-- Основной контейнер фото с градиентным фолбэком -->
+                            <div class="relative rounded-3xl overflow-hidden aspect-[4/3] sm:aspect-[4/4] bg-gradient-to-br from-blue-600 via-indigo-700 to-zinc-900 shadow-2xl shadow-zinc-900/15 dark:shadow-black/50 border border-zinc-200/80 dark:border-zinc-800 group">
+                                <img
+                                    src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1000&q=80"
+                                    alt="Современное рабочее пространство веб-разработчика с ноутбуком"
+                                    onerror="this.onerror=null;this.src='https://placehold.co/800x800/18181b/3b82f6?text=Web+Design+%26+Code'"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                                >
+                                <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/60 via-zinc-950/10 to-transparent"></div>
+                            </div>
+
+                            <!-- Плавающая стеклянная карточка 1 (верхний левый угол) -->
+                            <div class="absolute -top-4 -left-2 sm:-left-5 z-10 flex items-center gap-3 px-4 py-3 rounded-2xl bg-white/90 dark:bg-zinc-900/90 backdrop-blur-md border border-white/60 dark:border-zinc-700/80 shadow-xl">
+                                <div class="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center shrink-0">
+                                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="text-xs sm:text-sm font-extrabold text-zinc-950 dark:text-white leading-tight">От 4 500 ₽ • 2–3 дня</div>
+                                    <div class="text-[11px] font-medium text-zinc-500 dark:text-zinc-400">Запуск под ключ</div>
+                                </div>
+                            </div>
+
+                            <!-- Плавающая стеклянная карточка 2 (нижний правый угол) -->
+                            <div class="absolute -bottom-4 -right-2 sm:-right-4 z-10 flex items-center gap-3 px-4 py-3 rounded-2xl bg-white/90 dark:bg-zinc-900/90 backdrop-blur-md border border-white/60 dark:border-zinc-700/80 shadow-xl">
+                                <div class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="text-xs sm:text-sm font-extrabold text-zinc-950 dark:text-white leading-tight">Оплата после проверки</div>
+                                    <div class="text-[11px] font-medium text-zinc-500 dark:text-zinc-400">Никаких предоплат</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. КОМУ ПОДОЙДЁТ ТАКОЙ САЙТ (3 КАРТОЧКИ С ФОТО) ==================== -->
+        <section id="niches" class="py-16 sm:py-24 border-t border-zinc-200/80 dark:border-zinc-800/80 bg-white dark:bg-zinc-900/30">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-2xl mb-10 reveal">
+                    <span class="inline-block text-xs font-semibold uppercase tracking-widest text-blue-600 dark:text-blue-400 mb-3">Кому подойдёт</span>
+                    <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-zinc-950 dark:text-white mb-3">
+                        Сайты, которые работают на ваш бизнес
+                    </h2>
+                    <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-400">
+                        Подбираю структуру, визуал и блоки конкретно под вашу нишу — чтобы клиент сразу видел цены, работы и мог написать в один клик.
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-6 reveal">
+                    <!-- Карточка 1: Автосервисы и детейлинг -->
+                    <article class="group rounded-3xl overflow-hidden bg-zinc-50 dark:bg-zinc-900 border border-zinc-200/90 dark:border-zinc-800 hover:border-blue-500/50 hover:shadow-xl hover:shadow-zinc-900/5 dark:hover:shadow-black/30 transition-all duration-300 flex flex-col">
+                        <div class="relative h-48 overflow-hidden bg-gradient-to-br from-zinc-800 via-zinc-900 to-orange-950">
+                            <img
+                                src="https://images.unsplash.com/photo-1601362840469-51e4d8d58785?auto=format&fit=crop&w=800&q=80"
+                                alt="Автосервис и детейлинг"
+                                onerror="this.onerror=null;this.src='https://placehold.co/800x500/18181b/f97316?text=Auto+Detailing'"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            >
+                            <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/50 via-transparent to-transparent"></div>
+                            <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-lg bg-zinc-950/75 backdrop-blur-sm text-[11px] font-semibold text-white">Автобизнес</span>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col">
+                            <h3 class="text-lg font-extrabold text-zinc-950 dark:text-white mb-2">Автосервисы и детейлинг</h3>
+                            <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                                На сайте будут: понятный прайс по классам авто, калькулятор услуг, галерея выполненных работ, отзывы и кнопка быстрой записи в Telegram или звонка.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- Карточка 2: Ремонт и частные мастера -->
+                    <article class="group rounded-3xl overflow-hidden bg-zinc-50 dark:bg-zinc-900 border border-zinc-200/90 dark:border-zinc-800 hover:border-blue-500/50 hover:shadow-xl hover:shadow-zinc-900/5 dark:hover:shadow-black/30 transition-all duration-300 flex flex-col">
+                        <div class="relative h-48 overflow-hidden bg-gradient-to-br from-slate-700 via-zinc-800 to-blue-950">
+                            <img
+                                src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=800&q=80"
+                                alt="Ремонт квартир и частные мастера"
+                                onerror="this.onerror=null;this.src='https://placehold.co/800x500/1e293b/60a5fa?text=Repair+%26+Masters'"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            >
+                            <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/50 via-transparent to-transparent"></div>
+                            <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-lg bg-zinc-950/75 backdrop-blur-sm text-[11px] font-semibold text-white">Мастера и стройка</span>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col">
+                            <h3 class="text-lg font-extrabold text-zinc-950 dark:text-white mb-2">Ремонт и частные мастера</h3>
+                            <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                                Отделка, электрика, сантехника, монтаж: вынесем список работ с ценами «от», фото объектов «До / После», гарантии и удобную форму расчёта сметы.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- Карточка 3: Услуги и малый бизнес -->
+                    <article class="group rounded-3xl overflow-hidden bg-zinc-50 dark:bg-zinc-900 border border-zinc-200/90 dark:border-zinc-800 hover:border-blue-500/50 hover:shadow-xl hover:shadow-zinc-900/5 dark:hover:shadow-black/30 transition-all duration-300 flex flex-col">
+                        <div class="relative h-48 overflow-hidden bg-gradient-to-br from-indigo-900 via-zinc-800 to-emerald-950">
+                            <img
+                                src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80"
+                                alt="Услуги и малый бизнес"
+                                onerror="this.onerror=null;this.src='https://placehold.co/800x500/1e1b4b/34d399?text=Local+Business'"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            >
+                            <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/50 via-transparent to-transparent"></div>
+                            <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-lg bg-zinc-950/75 backdrop-blur-sm text-[11px] font-semibold text-white">Эксперты и бизнес</span>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col">
+                            <h3 class="text-lg font-extrabold text-zinc-950 dark:text-white mb-2">Услуги и малый бизнес</h3>
+                            <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                                Бьюти-студии, репетиторы, клининг, фотографы, юристы: стильная презентация ваших преимуществ, прайс-лист, ответы на частые вопросы и прямые ссылки на мессенджеры.
+                            </p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. ПОРТФОЛИО / ПРИМЕР РАБОТЫ ==================== -->
+        <section id="portfolio" class="py-16 sm:py-24 border-t border-zinc-200/80 dark:border-zinc-800/80">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-2xl mb-10 reveal">
+                    <span class="inline-block text-xs font-semibold uppercase tracking-widest text-blue-600 dark:text-blue-400 mb-3">Портфолио</span>
+                    <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-zinc-950 dark:text-white mb-3">
+                        Пример готовой работы
+                    </h2>
+                    <p class="text-zinc-600 dark:text-zinc-400 text-sm sm:text-base">
+                        Откройте живой проект в новой вкладке, чтобы оценить дизайн, скорость загрузки и работу интерактивных блоков на вашем устройстве.
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-12 gap-6 items-stretch reveal">
+                    <!-- Крупная карточка кейса BLACKLINE DETAILING в рамке браузера -->
+                    <article class="md:col-span-8 group rounded-3xl overflow-hidden bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-blue-500/60 shadow-sm hover:shadow-xl hover:shadow-zinc-900/5 dark:hover:shadow-black/40 transition-all duration-300 flex flex-col">
+                        <!-- Стилизованная рамка браузера с кликабельным фото спорткара -->
+                        <a href="https://nikolaev0407-cmyk.github.io/detailing/" target="_blank" rel="noopener noreferrer" aria-label="Открыть живой сайт BLACKLINE DETAILING" class="block bg-zinc-950 border-b border-zinc-200/80 dark:border-zinc-800 focus:outline-none">
+                            <!-- Верхняя панель окна браузера -->
+                            <div class="flex items-center justify-between px-4 py-2.5 bg-zinc-900 border-b border-zinc-800">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
+                                </div>
+                                <div class="px-3 py-0.5 rounded-md bg-zinc-950/80 border border-zinc-800 text-[11px] font-mono text-zinc-400 truncate max-w-[200px] sm:max-w-xs">
+                                    nikolaev0407-cmyk.github.io/detailing
+                                </div>
+                                <span class="text-[11px] font-semibold text-blue-400 hidden sm:inline">Live ↗</span>
+                            </div>
+
+                            <!-- Сочное фото спорткара с оверлеем бренда -->
+                            <div class="relative h-60 sm:h-72 overflow-hidden bg-gradient-to-br from-zinc-900 via-zinc-950 to-orange-950">
+                                <img
+                                    src="https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=1000&q=85"
+                                    alt="BLACKLINE DETAILING — тёмный спорткар"
+                                    onerror="this.onerror=null;this.src='https://placehold.co/1000x600/0b0b0e/ff6b00?text=BLACKLINE+DETAILING'"
+                                    class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
+                                >
+                                <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/45 to-zinc-950/10"></div>
+
+                                <!-- Текстовый акцент поверх фото -->
+                                <div class="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4">
+                                    <div>
+                                        <span class="inline-block px-2.5 py-0.5 rounded-md bg-[#FF6B00] text-white text-[10px] font-extrabold uppercase tracking-wider mb-2">
+                                            Демо-проект
+                                        </span>
+                                        <div class="text-xl sm:text-2xl font-extrabold tracking-wide text-white leading-tight">
+                                            BLACK<span class="text-[#FF6B00]">LINE</span> DETAILING
+                                        </div>
+                                        <div class="text-xs sm:text-sm text-zinc-300 mt-0.5">Студия премиального автодетейлинга</div>
+                                    </div>
+                                    <span class="shrink-0 w-10 h-10 rounded-xl bg-white/15 backdrop-blur-md border border-white/20 text-white flex items-center justify-center group-hover:bg-[#FF6B00] group-hover:border-[#FF6B00] transition-colors">
+                                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                                        </svg>
+                                    </span>
+                                </div>
+                            </div>
+                        </a>
+
+                        <!-- Описание кейса и кнопки -->
+                        <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+                            <div>
+                                <div class="flex flex-wrap gap-2 mb-4">
+                                    <span class="px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-xs font-semibold text-zinc-700 dark:text-zinc-300">Адаптивный дизайн</span>
+                                    <span class="px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-xs font-semibold text-zinc-700 dark:text-zinc-300">Калькулятор</span>
+                                    <span class="px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-xs font-semibold text-zinc-700 dark:text-zinc-300">Запись в Telegram</span>
+                                </div>
+                                <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed mb-6">
+                                    Тёмный имиджевый лендинг с переключением прайса по классу авто, калькулятором комплекса со скидкой 10%, интерактивными кейсами и моментальной онлайн-записью.
+                                </p>
+                            </div>
+
+                            <div class="pt-4 border-t border-zinc-100 dark:border-zinc-800 flex flex-wrap items-center gap-3">
+                                <a href="https://nikolaev0407-cmyk.github.io/detailing/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition-colors">
+                                    Открыть сайт
+                                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                                    </svg>
+                                </a>
+                                <a href="#contacts" class="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-900 dark:text-white text-sm font-semibold transition-colors">
+                                    Хочу похожий
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Вторая карточка: «Здесь может быть ваш проект» с фото макета на экране -->
+                    <article class="md:col-span-4 group rounded-3xl overflow-hidden bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-blue-500/60 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+                        <div class="relative h-48 sm:h-52 overflow-hidden bg-gradient-to-br from-blue-600 via-indigo-700 to-zinc-900">
+                            <img
+                                src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80"
+                                alt="Макет современного сайта на экране"
+                                onerror="this.onerror=null;this.src='https://placehold.co/800x600/1d4ed8/ffffff?text=Your+Project'"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                            >
+                            <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/75 via-zinc-950/20 to-transparent"></div>
+                            <span class="absolute bottom-3 left-4 px-2.5 py-1 rounded-lg bg-blue-600 text-white text-[11px] font-bold">
+                                Готовность 2–3 дня
+                            </span>
+                        </div>
+
+                        <div class="p-6 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h3 class="text-xl font-extrabold text-zinc-950 dark:text-white mb-2.5">
+                                    Здесь может быть ваш проект
+                                </h3>
+                                <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed mb-6">
+                                    Сделаю аккуратный сайт под вашу сферу — в светлом или тёмном стиле, с удобной мобильной версией и без предоплаты.
+                                </p>
+                            </div>
+
+                            <a href="#contacts" class="inline-flex items-center justify-center gap-2 w-full px-5 py-3 rounded-xl bg-zinc-950 hover:bg-zinc-800 dark:bg-white dark:hover:bg-zinc-200 text-white dark:text-zinc-950 text-sm font-semibold transition-colors">
+                                Оставить заявку
+                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                                </svg>
+                            </a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 5. ПРЕИМУЩЕСТВА И ЭТАПЫ РАБОТЫ (С БОКОВЫМ ФОТО) ==================== -->
+        <section id="process" class="py-16 sm:py-24 border-t border-zinc-200/80 dark:border-zinc-800/80 bg-white dark:bg-zinc-900/30">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-2xl mb-12 reveal">
+                    <span class="inline-block text-xs font-semibold uppercase tracking-widest text-blue-600 dark:text-blue-400 mb-3">Как мы работаем</span>
+                    <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-zinc-950 dark:text-white mb-3">
+                        4 простых шага до готового сайта
+                    </h2>
+                    <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-400">
+                        Всё прозрачно и без сложных технических терминов — вы видите результат до того, как переводите деньги.
+                    </p>
+                </div>
+
+                <div class="grid lg:grid-cols-12 gap-8 items-stretch reveal">
+                    <!-- Левая колонка: 4 шага -->
+                    <div class="lg:col-span-7 grid sm:grid-cols-2 gap-4">
+                        <div class="p-6 rounded-2xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 flex flex-col justify-between">
+                            <div>
+                                <div class="w-9 h-9 rounded-xl bg-blue-600/10 text-blue-600 dark:text-blue-400 font-extrabold text-sm flex items-center justify-center mb-4">01</div>
+                                <h3 class="text-base font-bold text-zinc-950 dark:text-white mb-2">Обсуждение</h3>
+                                <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                                    Отвечаете на пару коротких вопросов: какие услуги оказываете, какие цены и контакты указать.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="p-6 rounded-2xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 flex flex-col justify-between">
+                            <div>
+                                <div class="w-9 h-9 rounded-xl bg-blue-600/10 text-blue-600 dark:text-blue-400 font-extrabold text-sm flex items-center justify-center mb-4">02</div>
+                                <h3 class="text-base font-bold text-zinc-950 dark:text-white mb-2">Сборка за 2–3 дня</h3>
+                                <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                                    Создаю адаптивный сайт под ПК и телефоны и выкладываю его на живую тестовую ссылку.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="p-6 rounded-2xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 flex flex-col justify-between">
+                            <div>
+                                <div class="w-9 h-9 rounded-xl bg-blue-600/10 text-blue-600 dark:text-blue-400 font-extrabold text-sm flex items-center justify-center mb-4">03</div>
+                                <h3 class="text-base font-bold text-zinc-950 dark:text-white mb-2">Проверка и правки</h3>
+                                <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                                    Смотрите сайт со своего смартфона и компьютера. Бесплатно вносим правки до полного одобрения.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="p-6 rounded-2xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 flex flex-col justify-between">
+                            <div>
+                                <div class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-extrabold text-sm flex items-center justify-center mb-4">04</div>
+                                <h3 class="text-base font-bold text-zinc-950 dark:text-white mb-2">Оплата и передача</h3>
+                                <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                                    Переводите оплату по факту. Отдаю готовые файлы, публикую на бесплатном хостинге и помогаю с доменом.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Правая колонка: стильная вертикальная/боковая фотография рабочего процесса -->
+                    <div class="lg:col-span-5">
+                        <div class="relative h-full min-h-[280px] rounded-3xl overflow-hidden bg-gradient-to-br from-blue-700 via-indigo-800 to-zinc-900 border border-zinc-200/80 dark:border-zinc-800 shadow-lg group">
+                            <img
+                                src="https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=900&q=80"
+                                alt="Адаптивный дизайн на ноутбуке и смартфоне"
+                                onerror="this.onerror=null;this.src='https://placehold.co/700x900/18181b/3b82f6?text=Mobile+%26+Desktop'"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                            >
+                            <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/85 via-zinc-950/25 to-transparent"></div>
+                            <div class="absolute bottom-5 left-5 right-5 p-4 rounded-2xl bg-zinc-950/70 backdrop-blur-md border border-white/15 text-white">
+                                <div class="text-xs font-semibold uppercase tracking-wider text-blue-400 mb-1">Проверка на всех экранах</div>
+                                <div class="text-sm font-bold leading-snug">Более 75% клиентов с Авито и карт заходят на сайты с телефона — поэтому мобильной версии уделяю особое внимание.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 6. ТАРИФ И УСЛОВИЯ ==================== -->
+        <section id="pricing" class="py-16 sm:py-24 border-t border-zinc-200/80 dark:border-zinc-800/80">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="rounded-3xl p-7 sm:p-10 bg-zinc-950 dark:bg-zinc-900 text-white border border-zinc-800 shadow-2xl relative overflow-hidden reveal">
+                    <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-blue-600/20 blur-3xl pointer-events-none"></div>
+
+                    <div class="relative grid lg:grid-cols-12 gap-8 items-center">
+                        <div class="lg:col-span-7">
+                            <span class="inline-block px-3 py-1 rounded-full bg-blue-600/20 border border-blue-500/30 text-blue-400 text-xs font-semibold mb-4">
+                                Прозрачный тариф под ключ
+                            </span>
+                            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white mb-3">
+                                Сайт-визитка / Лендинг под ключ
+                            </h2>
+                            <div class="flex flex-wrap items-baseline gap-3 mb-6">
+                                <span class="text-3xl sm:text-4xl font-extrabold text-blue-400">от 4 500 ₽</span>
+                                <span class="text-sm text-zinc-400">• срок 2–3 дня • без предоплаты</span>
+                            </div>
+
+                            <ul class="grid sm:grid-cols-2 gap-3 text-sm text-zinc-300">
+                                <li class="flex items-start gap-2.5">
+                                    <svg class="w-5 h-5 text-blue-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                                    <span>Современный адаптивный дизайн (ПК + смартфоны)</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <svg class="w-5 h-5 text-blue-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                                    <span>Помощь с текстами, структурой и фото</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <svg class="w-5 h-5 text-blue-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                                    <span>Кнопки Telegram, MAX и звонок в 1 клик</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <svg class="w-5 h-5 text-blue-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                                    <span>Удобная форма заявки прямо на странице</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <svg class="w-5 h-5 text-blue-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                                    <span>Бесплатный хостинг с HTTPS (0 ₽ в месяц)</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <svg class="w-5 h-5 text-blue-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                                    <span>Помощь с подключением своего домена .ru</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="lg:col-span-5 p-6 rounded-2xl bg-white/5 border border-white/10">
+                            <div class="text-sm font-bold text-white mb-2">Оплата только после проверки</div>
+                            <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed mb-6">
+                                Сначала вы получаете рабочую ссылку на готовый сайт, проверяете его с телефона и компьютера, и только после утверждения оплачиваете заказ.
+                            </p>
+                            <a href="#contacts" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm transition-colors">
+                                Заказать сайт от 4 500 ₽
+                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 7. ЧАСТЫЕ ВОПРОСЫ (FAQ — 5 ВОПРОСОВ) ==================== -->
+        <section id="faq" class="py-16 sm:py-24 border-t border-zinc-200/80 dark:border-zinc-800/80 bg-white dark:bg-zinc-900/30">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-10 reveal">
+                    <span class="inline-block text-xs font-semibold uppercase tracking-widest text-blue-600 dark:text-blue-400 mb-3">Ответы</span>
+                    <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-zinc-950 dark:text-white">
+                        Частые вопросы
+                    </h2>
+                </div>
+
+                <div class="space-y-3 reveal" id="faq-accordion">
+                    <!-- Вопрос 1 -->
+                    <div class="faq-item rounded-2xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 overflow-hidden" data-open="true">
+                        <button type="button" class="faq-btn w-full flex items-center justify-between gap-4 p-5 sm:p-6 text-left focus:outline-none">
+                            <span class="font-bold text-base sm:text-lg text-zinc-950 dark:text-white">Нужно ли платить каждый месяц за хостинг?</span>
+                            <span class="faq-plus shrink-0 w-7 h-7 rounded-lg bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 flex items-center justify-center">
+                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                                </svg>
+                            </span>
+                        </button>
+                        <div class="faq-content">
+                            <div class="faq-inner">
+                                <p class="px-5 sm:px-6 pb-5 sm:pb-6 text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                                    Нет! В отличие от платных конструкторов (где берут от 750 до 1 500 ₽ каждый месяц), сайт пишется на чистом коде и размещается на бесплатном надёжном хостинге с SSL-сертификатом (HTTPS). Ежемесячной абонентской платы нет.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Вопрос 2 -->
+                    <div class="faq-item rounded-2xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 overflow-hidden" data-open="false">
+                        <button type="button" class="faq-btn w-full flex items-center justify-between gap-4 p-5 sm:p-6 text-left focus:outline-none">
+                            <span class="font-bold text-base sm:text-lg text-zinc-950 dark:text-white">Можно ли подключить свой домен .ru?</span>
+                            <span class="faq-plus shrink-0 w-7 h-7 rounded-lg bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 flex items-center justify-center">
+                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                                </svg>
+                            </span>
+                        </button>
+                        <div class="faq-content">
+                            <div class="faq-inner">
+                                <p class="px-5 sm:px-6 pb-5 sm:pb-6 text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                                    Да, конечно. Вы можете оформить красивый адрес в зоне .ru или .рф на своё имя у любого регистратора (это стоит около 200–500 ₽ в год), а я помогу бесплатно привязать его к сайту и включить защищённое соединение.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Вопрос 3 -->
+                    <div class="faq-item rounded-2xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 overflow-hidden" data-open="false">
+                        <button type="button" class="faq-btn w-full flex items-center justify-between gap-4 p-5 sm:p-6 text-left focus:outline-none">
+                            <span class="font-bold text-base sm:text-lg text-zinc-950 dark:text-white">Как происходит оплата? Нужна ли предоплата?</span>
+                            <span class="faq-plus shrink-0 w-7 h-7 rounded-lg bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 flex items-center justify-center">
+                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                                </svg>
+                            </span>
+                        </button>
+                        <div class="faq-content">
+                            <div class="faq-inner">
+                                <p class="px-5 sm:px-6 pb-5 sm:pb-6 text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                                    Предоплата не требуется. Сначала я собираю сайт и отправляю вам тестовую ссылку. Вы всё проверяете, при необходимости вносим правки, и только когда результат вас полностью устраивает — вы оплачиваете заказ, а я передаю все файлы и доступы.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Вопрос 4 -->
+                    <div class="faq-item rounded-2xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 overflow-hidden" data-open="false">
+                        <button type="button" class="faq-btn w-full flex items-center justify-between gap-4 p-5 sm:p-6 text-left focus:outline-none">
+                            <span class="font-bold text-base sm:text-lg text-zinc-950 dark:text-white">Как я смогу потом поменять цены или тексты на сайте?</span>
+                            <span class="faq-plus shrink-0 w-7 h-7 rounded-lg bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 flex items-center justify-center">
+                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                                </svg>
+                            </span>
+                        </button>
+                        <div class="faq-content">
+                            <div class="faq-inner">
+                                <p class="px-5 sm:px-6 pb-5 sm:pb-6 text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                                    Весь сайт хранится в одном понятном файле с комментариями: вы сможете открыть его в обычном блокноте, заменить любую цифру и обновить страницу за 1 минуту — либо просто написать мне, и я быстро внесу изменения.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Вопрос 5 -->
+                    <div class="faq-item rounded-2xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 overflow-hidden" data-open="false">
+                        <button type="button" class="faq-btn w-full flex items-center justify-between gap-4 p-5 sm:p-6 text-left focus:outline-none">
+                            <span class="font-bold text-base sm:text-lg text-zinc-950 dark:text-white">Что от меня нужно, чтобы начать работу?</span>
+                            <span class="faq-plus shrink-0 w-7 h-7 rounded-lg bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 flex items-center justify-center">
+                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                                </svg>
+                            </span>
+                        </button>
+                        <div class="faq-content">
+                            <div class="faq-inner">
+                                <p class="px-5 sm:px-6 pb-5 sm:pb-6 text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                                    Просто напишите, чем вы занимаетесь, перечислите основные услуги с ценами и скиньте контакты для связи. Если фотографий или готовых текстов пока нет — я сам помогу написать тексты и подберу качественные тематические изображения.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 8. КОНТАКТЫ И ФОРМА ЗАЯВКИ ==================== -->
+        <section id="contacts" class="py-16 sm:py-24 border-t border-zinc-200/80 dark:border-zinc-800/80">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-12 gap-10 items-start reveal">
+                    <!-- Левая колонка: прямые контакты -->
+                    <div class="lg:col-span-5">
+                        <span class="inline-block text-xs font-semibold uppercase tracking-widest text-blue-600 dark:text-blue-400 mb-3">Контакты</span>
+                        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-zinc-950 dark:text-white mb-4">
+                            Обсудим ваш проект
+                        </h2>
+                        <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed mb-7">
+                            Напишите мне в Telegram, MAX или позвоните — отвечаю оперативно и подскажу, какая структура сайта лучше сработает в вашей нише.
+                        </p>
+
+                        <div class="space-y-3">
+                            <!-- Telegram -->
+                            <a href="https://t.me/Gans340" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-3 p-4 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200/90 dark:border-zinc-800 hover:border-sky-500/70 dark:hover:border-sky-500/70 shadow-sm transition-colors group">
+                                <div class="flex items-center gap-3.5 min-w-0">
+                                    <div class="w-10 h-10 shrink-0 rounded-xl bg-sky-500/10 text-sky-500 flex items-center justify-center">
+                                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                                        </svg>
+                                    </div>
+                                    <div class="truncate">
+                                        <div class="text-xs text-zinc-500 dark:text-zinc-400">Telegram</div>
+                                        <div class="text-sm font-bold text-zinc-950 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors truncate">@Gans340</div>
+                                    </div>
+                                </div>
+                                <svg class="w-4 h-4 text-zinc-400 group-hover:translate-x-0.5 transition-transform shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                                </svg>
+                            </a>
+
+                            <!-- MAX -->
+                            <a href="https://max.ru/u/f9LHodD0cOK1TlEyCsghGfQk5st_P-k_JFjM6_UqVypvoJiTcSYgikc-P8k" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-3 p-4 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200/90 dark:border-zinc-800 hover:border-blue-500/70 dark:hover:border-blue-500/70 shadow-sm transition-colors group">
+                                <div class="flex items-center gap-3.5 min-w-0">
+                                    <div class="w-10 h-10 shrink-0 rounded-xl bg-blue-600/10 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+                                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                                        </svg>
+                                    </div>
+                                    <div class="truncate">
+                                        <div class="text-xs text-zinc-500 dark:text-zinc-400">Мессенджер MAX</div>
+                                        <div class="text-sm font-bold text-zinc-950 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors truncate">Написать в MAX</div>
+                                    </div>
+                                </div>
+                                <svg class="w-4 h-4 text-zinc-400 group-hover:translate-x-0.5 transition-transform shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                                </svg>
+                            </a>
+
+                            <!-- Телефон + кнопка копирования -->
+                            <div class="flex items-center justify-between gap-2 p-4 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200/90 dark:border-zinc-800 shadow-sm">
+                                <a href="tel:+79993812381" class="flex items-center gap-3.5 min-w-0 group">
+                                    <div class="w-10 h-10 shrink-0 rounded-xl bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-white flex items-center justify-center">
+                                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                                        </svg>
+                                    </div>
+                                    <div class="truncate">
+                                        <div class="text-xs text-zinc-500 dark:text-zinc-400">Телефон</div>
+                                        <div class="text-sm font-bold text-zinc-950 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors truncate">+7 (999) 381-23-81</div>
+                                    </div>
+                                </a>
+                                <button type="button" data-copy="+7 (999) 381-23-81" aria-label="Скопировать номер телефона" title="Скопировать номер" class="copy-btn shrink-0 p-2.5 rounded-xl text-zinc-500 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors">
+                                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Правая колонка: интерактивная форма заявки -->
+                    <div class="lg:col-span-7">
+                        <div class="p-6 sm:p-8 rounded-3xl bg-white dark:bg-zinc-900 border border-zinc-200/90 dark:border-zinc-800 shadow-sm">
+                            <h3 class="text-xl font-extrabold text-zinc-950 dark:text-white mb-1.5">Быстрая заявка на сайт</h3>
+                            <p class="text-sm text-zinc-500 dark:text-zinc-400 mb-6">Заполните 3 поля — сразу сформируется готовый текст для отправки в Telegram.</p>
+
+                            <form id="lead-form" novalidate class="space-y-4">
+                                <div class="grid sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label for="f-name" class="block text-xs font-semibold uppercase tracking-wider text-zinc-600 dark:text-zinc-400 mb-1.5">Ваше имя *</label>
+                                        <input id="f-name" type="text" placeholder="Например, Дмитрий" class="w-full px-4 py-3 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-sm text-zinc-950 dark:text-white placeholder-zinc-400 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 transition-all">
+                                        <p id="err-name" class="hidden mt-1.5 text-xs font-medium text-rose-500">Укажите ваше имя (минимум 2 символа).</p>
+                                    </div>
+                                    <div>
+                                        <label for="f-niche" class="block text-xs font-semibold uppercase tracking-wider text-zinc-600 dark:text-zinc-400 mb-1.5">Чем занимаетесь / ниша *</label>
+                                        <input id="f-niche" type="text" placeholder="Например, ремонт квартир / СТО" class="w-full px-4 py-3 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-sm text-zinc-950 dark:text-white placeholder-zinc-400 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 transition-all">
+                                        <p id="err-niche" class="hidden mt-1.5 text-xs font-medium text-rose-500">Укажите сферу деятельности.</p>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label for="f-comment" class="block text-xs font-semibold uppercase tracking-wider text-zinc-600 dark:text-zinc-400 mb-1.5">Пожелания по сайту</label>
+                                    <textarea id="f-comment" rows="3" placeholder="Нужен сайт-визитка с прайсом, фото работ и кнопкой записи..." class="w-full px-4 py-3 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-sm text-zinc-950 dark:text-white placeholder-zinc-400 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 transition-all resize-y"></textarea>
+                                </div>
+
+                                <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow-md shadow-blue-600/20 transition-all hover:-translate-y-0.5">
+                                    Сформировать заявку
+                                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                                    </svg>
+                                </button>
+                            </form>
+
+                            <!-- Предпросмотр готового сообщения + переход в Telegram -->
+                            <div id="form-result" class="hidden space-y-5">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 shrink-0 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-base font-extrabold text-zinc-950 dark:text-white">Заявка готова к отправке</h4>
+                                        <p class="text-xs text-zinc-500 dark:text-zinc-400">Нажмите на кнопку ниже — откроется чат в Telegram с уже набранным текстом.</p>
+                                    </div>
+                                </div>
+
+                                <div class="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800">
+                                    <div class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400 mb-2">Предпросмотр текста заявки</div>
+                                    <pre id="message-preview" class="whitespace-pre-wrap font-sans text-sm text-zinc-800 dark:text-zinc-200 leading-relaxed"></pre>
+                                </div>
+
+                                <div class="flex flex-col sm:flex-row flex-wrap gap-3">
+                                    <a id="tg-send-link" href="https://t.me/Gans340" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm transition-colors">
+                                        <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                                        </svg>
+                                        Отправить в Telegram (@Gans340)
+                                    </a>
+                                    <button id="copy-preview-btn" type="button" class="px-5 py-3.5 rounded-xl bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-900 dark:text-white text-sm font-semibold transition-colors">
+                                        Скопировать текст
+                                    </button>
+                                    <button id="edit-form-btn" type="button" class="px-4 py-3.5 rounded-xl text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white text-sm font-semibold transition-colors">
+                                        Изменить
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== 8. ФУТЕР (FOOTER) ==================== -->
+    <footer class="py-10 bg-zinc-50 dark:bg-zinc-950 border-t border-zinc-200/80 dark:border-zinc-800/80">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 text-center sm:text-left">
+                © 2026 Андрей Николаев. Создание сайтов-визиток и лендингов.
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-4 text-xs sm:text-sm font-medium text-zinc-600 dark:text-zinc-400">
+                <a href="https://t.me/Gans340" target="_blank" rel="noopener noreferrer" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Telegram</a>
+                <a href="https://max.ru/u/f9LHodD0cOK1TlEyCsghGfQk5st_P-k_JFjM6_UqVypvoJiTcSYgikc-P8k" target="_blank" rel="noopener noreferrer" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">MAX</a>
+                <a href="tel:+79993812381" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">+7 (999) 381-23-81</a>
+                <a href="#hero" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors">
+                    Наверх
+                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== ВСПЛЫВАЮЩЕЕ УВЕДОМЛЕНИЕ (TOAST) ==================== -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 translate-y-16 opacity-0 pointer-events-none transition-all duration-300">
+        <div class="flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 shadow-xl text-sm font-medium">
+            <svg class="w-4 h-4 text-emerald-400 dark:text-emerald-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+            <span id="toast-text">Скопировано</span>
+        </div>
+    </div>
+
+    <!-- ==================== ИНТЕРАКТИВНЫЙ JAVASCRIPT ==================== -->
+    <script>
+        (function () {
+            // ---------- 1. ПЕРЕКЛЮЧЕНИЕ ТЕМЫ ----------
+            const themeToggle = document.getElementById('theme-toggle');
+            themeToggle.addEventListener('click', () => {
+                const isDark = document.documentElement.classList.toggle('dark');
+                try {
+                    localStorage.setItem('andrey_nikolaev_theme', isDark ? 'dark' : 'light');
+                } catch (e) {
+                    // Игнорируем ограничения хранилища
+                }
+            });
+
+            // ---------- 2. МОБИЛЬНОЕ МЕНЮ ----------
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const burgerIcon = document.getElementById('burger-icon');
+            const closeMenuIcon = document.getElementById('close-menu-icon');
+
+            function toggleMobileMenu(forceClose = false) {
+                const shouldOpen = forceClose ? false : mobileMenu.classList.contains('hidden');
+                mobileMenu.classList.toggle('hidden', !shouldOpen);
+                burgerIcon.classList.toggle('hidden', shouldOpen);
+                closeMenuIcon.classList.toggle('hidden', !shouldOpen);
+                mobileMenuBtn.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
+            }
+
+            mobileMenuBtn.addEventListener('click', () => toggleMobileMenu());
+            document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                link.addEventListener('click', () => toggleMobileMenu(true));
+            });
+
+            // ---------- 3. АККОРДЕОН ЧАСТЫХ ВОПРОСОВ (FAQ) ----------
+            const faqItems = document.querySelectorAll('.faq-item');
+            faqItems.forEach(item => {
+                const btn = item.querySelector('.faq-btn');
+                btn.addEventListener('click', () => {
+                    const isOpen = item.getAttribute('data-open') === 'true';
+                    faqItems.forEach(other => other.setAttribute('data-open', 'false'));
+                    item.setAttribute('data-open', isOpen ? 'false' : 'true');
+                });
+            });
+
+            // ---------- 4. КОПИРОВАНИЕ В БУФЕР ОБМЕНА + TOAST ----------
+            const toastEl = document.getElementById('toast');
+            const toastText = document.getElementById('toast-text');
+            let toastTimer;
+
+            function showToast(message) {
+                toastText.textContent = message;
+                toastEl.classList.remove('translate-y-16', 'opacity-0');
+                toastEl.classList.add('translate-y-0', 'opacity-100');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    toastEl.classList.add('translate-y-16', 'opacity-0');
+                    toastEl.classList.remove('translate-y-0', 'opacity-100');
+                }, 2600);
+            }
+
+            function copyToClipboard(text, successMsg) {
+                try {
+                    const textarea = document.createElement('textarea');
+                    textarea.value = text;
+                    textarea.style.position = 'fixed';
+                    textarea.style.opacity = '0';
+                    document.body.appendChild(textarea);
+                    textarea.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(textarea);
+                    showToast(successMsg || 'Скопировано в буфер обмена');
+                } catch (err) {
+                    showToast('Не удалось скопировать');
+                }
+            }
+
+            document.querySelectorAll('.copy-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    copyToClipboard(btn.dataset.copy, `Скопировано: ${btn.dataset.copy}`);
+                });
+            });
+
+            // ---------- 5. ФОРМА ЗАЯВКИ С ПРЕДПРОСМОТРОМ И TELEGRAM ----------
+            const leadForm = document.getElementById('lead-form');
+            const formResult = document.getElementById('form-result');
+            const messagePreview = document.getElementById('message-preview');
+            const tgSendLink = document.getElementById('tg-send-link');
+            const copyPreviewBtn = document.getElementById('copy-preview-btn');
+            const editFormBtn = document.getElementById('edit-form-btn');
+
+            const nameInput = document.getElementById('f-name');
+            const nicheInput = document.getElementById('f-niche');
+            const commentInput = document.getElementById('f-comment');
+
+            const errName = document.getElementById('err-name');
+            const errNiche = document.getElementById('err-niche');
+
+            let generatedMessage = '';
+
+            function setError(input, errEl, show) {
+                errEl.classList.toggle('hidden', !show);
+                input.classList.toggle('border-rose-500', show);
+            }
+
+            nameInput.addEventListener('input', () => setError(nameInput, errName, false));
+            nicheInput.addEventListener('input', () => setError(nicheInput, errNiche, false));
+
+            leadForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                const nameVal = nameInput.value.trim();
+                const nicheVal = nicheInput.value.trim();
+                const commentVal = commentInput.value.trim();
+
+                const badName = nameVal.length < 2;
+                const badNiche = nicheVal.length < 2;
+
+                setError(nameInput, errName, badName);
+                setError(nicheInput, errNiche, badNiche);
+
+                if (badName || badNiche) return;
+
+                const lines = [
+                    `Здравствуйте, Андрей! Хочу обсудить создание сайта.`,
+                    `Имя: ${nameVal}`,
+                    `Ниша / чем занимаюсь: ${nicheVal}`
+                ];
+                if (commentVal) {
+                    lines.push(`Пожелания: ${commentVal}`);
+                }
+
+                generatedMessage = lines.join('\n');
+                messagePreview.textContent = generatedMessage;
+                tgSendLink.href = `https://t.me/Gans340?text=${encodeURIComponent(generatedMessage)}`;
+
+                leadForm.classList.add('hidden');
+                formResult.classList.remove('hidden');
+                showToast('Заявка готова к отправке');
+            });
+
+            copyPreviewBtn.addEventListener('click', () => {
+                if (generatedMessage) {
+                    copyToClipboard(generatedMessage, 'Текст заявки скопирован');
+                }
+            });
+
+            editFormBtn.addEventListener('click', () => {
+                formResult.classList.add('hidden');
+                leadForm.classList.remove('hidden');
+            });
+
+            // ---------- 6. ПЛАВНОЕ ПОЯВЛЕНИЕ СЕКЦИЙ ПРИ ПРОКРУТКЕ ----------
+            const revealEls = document.querySelectorAll('.reveal');
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries, obs) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            obs.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.1 });
+                revealEls.forEach(el => observer.observe(el));
+            } else {
+                revealEls.forEach(el => el.classList.add('visible'));
+            }
+        })();
+    </script>
+</body>
+</html>
